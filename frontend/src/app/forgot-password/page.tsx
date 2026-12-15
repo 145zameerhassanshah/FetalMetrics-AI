@@ -1,0 +1,3 @@
+import Link from 'next/link';
+import { AuthLayout } from '@/features/auth/AuthLayout';
+export default function ForgotPassword(){return <AuthLayout title="Recover your account" description="Use a secure, one-time recovery code."><div className="fm-account-message"><h2>Contact your workspace administrator</h2><p>Ask your authorized local system operator to verify your identity and issue a recovery code. Codes expire after 15 minutes and can only be used once.</p><p>No email is sent by this local installation.</p></div><div className="fm-account-recovery-actions"><Link className="fm-public-button" href="/reset-password">I have a recovery code</Link><Link href="/login">Return to sign in</Link></div></AuthLayout>}

@@ -1,0 +1,15 @@
+'use client';
+import { useEffect,useState,type FormEvent } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { accountService,type WorkspaceRegistration } from './account.service';
+const initial:WorkspaceRegistration={organization_name:'',full_name:'',email:'',password:'',setup_key:''};
+export function RegisterForm(){
+ const [available,setAvailable]=useState<boolean|null>(null);const [data,setData]=useState(initial);const [confirm,setConfirm]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const router=useRouter();
+ useEffect(()=>{let live=true;accountService.setupStatus().then(v=>{if(live)setAvailable(v.available)}).catch(e=>{if(live)setError(e instanceof Error?e.message:'Unable to check setup status.')});return()=>{live=false}},[]);
+ async function submit(e:FormEvent){e.preventDefault();if(busy||!available)return;if(data.password!==confirm){setError('Passwords do not match.');return}setError('');setBusy(true);try{await accountService.register(data);setData(initial);setConfirm('');router.replace('/login')}catch(e){setError(e instanceof Error?e.message:'Unable to create workspace.')}finally{setBusy(false)}}
+ function field(key:keyof WorkspaceRegistration,label:string,type:string,max:number,autoComplete?:string){return <div className="fm-account-field"><label htmlFor={key}>{label}</label><input id={key} type={type} required maxLength={max} minLength={key==='password'?12:undefined} autoComplete={autoComplete} value={data[key]} onChange={e=>setData(old=>({...old,[key]:e.target.value}))}/></div>}
+ if(available===null)return <div className="fm-account-message" role="status">{error||'Checking workspace availability…'}{error&&<p><Link href="/register">Reload setup</Link></p>}</div>;
+ if(!available)return <div className="fm-account-message"><h2>Workspace setup is unavailable</h2><p>If your organization already has a workspace, ask its administrator to create your staff account. First-time setup requires a local operator to enable setup.</p><Link className="fm-public-button" href="/login">Back to sign in</Link></div>;
+ return <form className="fm-auth-form" onSubmit={submit}>{field('organization_name','Organization name','text',150,'organization')}{field('full_name','Administrator name','text',100,'name')}{field('email','Email address','email',254,'email')}{field('password','Password (12 characters minimum)','password',256,'new-password')}<label htmlFor="confirm">Confirm password</label><input id="confirm" type="password" autoComplete="new-password" required maxLength={256} value={confirm} onChange={e=>setConfirm(e.target.value)}/>{field('setup_key','Workspace setup key','password',256,'off')}<p className="fm-account-hint">Use the setup key provided by your local system operator.</p>{error&&<p role="alert" className="fm-auth-error">{error}</p>}<button className="fm-auth-button" disabled={busy}>{busy?'Creating workspace…':'Create workspace'}</button><Link href="/login">Already have an account? Sign in</Link></form>;
+}

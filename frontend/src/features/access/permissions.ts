@@ -1,0 +1,4 @@
+import type {SessionUser} from '@/features/auth/auth.types';
+export function can(user:SessionUser|null, permission:string){return !!user?.permissions?.includes(permission)}
+export const permissionLabels:Record<string,string>={'clinical.read':'View patients, examinations, reviews and reports','patients.write':'Add and edit patients and pregnancies','scans.write':'Create examinations and analyze images','reviews.write':'Review and correct measurements','reports.write':'Finalize reviewed reports','research.access':'Access enabled research tools'};
+export function routePermission(path:string){if(/^\/dashboard\/(patients|ultrasounds|reviews|reports|assistant)(\/|$)/.test(path))return 'clinical.read';if(/^\/dashboard\/(settings|staff|access|backups|activity)(\/|$)/.test(path))return 'administration';if(/^\/dashboard\/(research|studies)(\/|$)/.test(path))return 'research.access';return null}

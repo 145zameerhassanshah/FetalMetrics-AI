@@ -1,0 +1,16 @@
+test_circle_perimeter (test_geometry.GeometryTests.test_circle_perimeter) ... ok
+test_empty_mask (test_geometry.GeometryTests.test_empty_mask) ... ok
+test_invalid_numeric_values (test_geometry.GeometryTests.test_invalid_numeric_values) ... ok
+test_synthetic_ellipse_fit (test_geometry.GeometryTests.test_synthetic_ellipse_fit) ... ok
+test_disjoint_points_in_physical_units (test_model_metrics.ModelMetricTests.test_disjoint_points_in_physical_units) ... ok
+test_empty_prediction (test_model_metrics.ModelMetricTests.test_empty_prediction) ... ok
+test_identical_masks (test_model_metrics.ModelMetricTests.test_identical_masks) ... ok
+test_invalid_scale (test_model_metrics.ModelMetricTests.test_invalid_scale) ... ok
+test_account_setup_and_recovery (test_release.ReleaseTests.test_account_setup_and_recovery) ... ok
+test_migrations_and_api_workflow (test_release.ReleaseTests.test_migrations_and_api_workflow) ... ok
+test_isolated_restore_and_checksum_rejection (test_restore.RestoreTests.test_isolated_restore_and_checksum_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 21.273s
+
+OK

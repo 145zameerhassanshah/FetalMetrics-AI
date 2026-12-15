@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { Activity, ArrowLeft, ScanLine, ClipboardCheck, LockKeyhole } from 'lucide-react';
+export function AuthLayout({title,description,children}:{title:string;description:string;children:ReactNode}){
+ return <main className="fm-account-layout"><aside className="fm-account-aside"><Link href="/" className="fm-public-brand"><span><Activity size={24}/></span>FetalMetrics<span className="fm-public-ai">AI</span></Link><div className="fm-account-story"><span className="fm-public-kicker">YOUR ULTRASOUND WORKSPACE</span><h2>A clearer path from image to report.</h2><p>Keep examinations, measurements and independent review together.</p><div><ScanLine size={21}/> Ultrasound image analysis</div><div><ClipboardCheck size={21}/> Measurement review and reports</div><div><LockKeyhole size={21}/> Authorized access to records</div></div><span>FetalMetrics AI · Local workspace</span></aside><section className="fm-account-main"><Link className="fm-account-back" href="/"><ArrowLeft size={16}/> Back to home</Link><div className="fm-account-form-card"><h1>{title}</h1><p>{description}</p>{children}</div><p className="fm-account-foot">Use your authorized workspace account.</p></section></main>;
+}

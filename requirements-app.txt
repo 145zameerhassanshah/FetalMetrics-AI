@@ -1,0 +1,12 @@
+# Application dependency families. Preserve a working local environment.
+# Install the appropriate CPU PyTorch build separately; see docs/TECHNICAL_GUIDE.md.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+SQLAlchemy>=2,<3
+alembic>=1.13,<2
+pydantic>=2,<3
+python-multipart>=0.0.18,<1
+numpy>=1.26,<3
+opencv-python-headless>=4.8,<5
+Pillow>=10,<15
+pydicom==3.0.2

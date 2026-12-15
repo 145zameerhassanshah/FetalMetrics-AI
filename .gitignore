@@ -1,0 +1,99 @@
+# ==========================================
+# FetalMetrics AI - Git Ignore
+# ==========================================
+
+# Python Environment
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Next.js & Node.js
+**/node_modules/
+**/.next/
+**/out/
+**/.turbo/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment Variables & Security
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+**/secrets/
+**/credentials/
+
+# Medical Data & Patient Privacy
+/data/
+/backups/
+*.db
+*.db-*
+*.sqlite*
+*.sqlitedb
+*.dcm
+*.dicom
+
+# Private Academic Research
+/research/
+/outputs/
+
+# External Source - Pending License Review
+/external/
+
+# Trained Model Checkpoints
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.temp
+*.bak
+*.bak.*
+*.schema-backup
+*.zip
+*.rar
+*.7z
+
+# Installation & Development Patches
+/Apply-DICOM.py
+/Apply-Patch.ps1
+/_dicom_patch/
+/DICOM-Integration-Source.txt
+/github-file-audit.txt
+/CHANGE_MANIFEST.json
+/CONSOLIDATED_MANIFEST.json
+/MODULAR_REFACTOR_MANIFEST.json
+/PRODUCT_ENTRY_MANIFEST.json
+/WORKSPACE_MANIFEST.json
+/patch-manifest.json
+
+# IDE & Operating System
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Private academic analysis
+/scripts/statistical_comparison.py
+/scripts/compare_experiments.py
+
