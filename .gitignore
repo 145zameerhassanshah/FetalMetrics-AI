@@ -26,10 +26,6 @@ yarn-debug.log*
 yarn-error.log*
 
 # Environment Variables & Security
-.env
-.env.*
-**/.env
-**/.env.*
 !.env.example
 !**/.env.example
 *.pem
@@ -88,7 +84,6 @@ yarn-error.log*
 /patch-manifest.json
 
 # IDE & Operating System
-.vscode/
 .idea/
 .DS_Store
 Thumbs.db
@@ -97,3 +92,4 @@ Desktop.ini
 /scripts/statistical_comparison.py
 /scripts/compare_experiments.py
 
+config.bat

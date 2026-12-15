@@ -235,4 +235,6 @@ app.include_router(notification_router)
 from backend.modules.backups.router import router as backups_router
 app.include_router(backups_router)
 from backend.modules.assistant.router import router as assistant_router
+import utils.transport
+import utils.session
 app.include_router(assistant_router)
